@@ -45,7 +45,7 @@ Nothing else changes: not the `Gemfile`, not the gemspec, not `test/`, not `.git
 ## Risks
 
 - `rv` may not pick up the new `.ruby-version` in a non-interactive shell. Step 2 checks it before anything else runs. The plan never uses another version manager.
-- Bundler auto-switching: with `BUNDLED WITH 4.0.19` still in the lockfile, a plain `bundle` call runs 4.0.19. Step 4 invokes `bundle _4.1.1_` so the run uses the new Bundler; `--bundler=4.1.1` sets the locked version either way.
+- Bundler auto-switching: with `BUNDLED WITH 4.0.19` still in the lockfile, a plain `bundle` call runs 4.0.19. Step 4 runs plain `bundle update --bundler=4.1.1 --ruby`, which sets the locked version either way; every later call runs 4.1.1.
 - `rubocop-capybara` 3.1.0 may add cops. `config/default.yml` sets `NewCops: enable`, so any pending Capybara cop becomes active for projects that load `config/capybara.yml`. That is existing policy, not a config change made here, so it is not a reason to edit `capybara.yml`. Consumers see it only after their own `bundle update rubocop-eirvandelden`. If the release renames or removes `Capybara/SpecificFinders` (named in the test as `FRAMEWORK_NEUTRAL_CAPYBARA_RULE`), `rake test` fails, and step 7 handles it.
 - `CHECKSUMS` in `Gemfile.lock`: Bundler 4 writes checksums. A gem source that serves a different checksum than recorded makes `bundle update` refuse. Do not delete the section by hand; report the mismatch.
 - CI uses `ruby-version: current`. If `setup-rv` resolves that to a Ruby other than 4.0.10, `ruby file: ".ruby-version"` in the `Gemfile` fails the CI install. CI changes are out of scope. If that happens, report it as `Decision needed:`.
