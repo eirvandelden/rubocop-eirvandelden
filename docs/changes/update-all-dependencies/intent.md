@@ -4,7 +4,7 @@ Author: Etienne van Delden. Status: accepted. Type: chore. Delivery: autonomous
 
 ## Problem
 
-The gem's lockfile, Ruby version and Bundler version lag behind the latest releases. `rubocop-capybara` is at 3.0.0 (3.1.0 exists) and `uri` is at 1.1.1 (1.1.2 exists). `.ruby-version` is 4.0.5 and Bundler is 4.0.19, while Ruby 4.0.10 is installed and Bundler 4.0.23 is out. Consumers who run `bundle update rubocop-eirvandelden` get cop gems resolved against an untested newer set.
+The gem's lockfile, Ruby version and Bundler version lag behind the latest releases. `rubocop-capybara` is at 3.0.0 (3.1.0 exists) and `uri` is at 1.1.1 (1.1.2 exists). `.ruby-version` is 4.0.5 and Bundler is 4.0.19, while Ruby 4.0.10 is installed and Bundler 4.1.1 is out. Consumers who run `bundle update rubocop-eirvandelden` get cop gems resolved against an untested newer set.
 
 ## Proposed outcome
 
@@ -18,7 +18,7 @@ The lockfile, `.ruby-version` and the Bundler version are current, and the test 
 ## Constraints
 
 - Etienne explicitly asked for `bundle update` of all gems (playbook rule 11).
-- Approved permission (rule 8): install Bundler 4.0.23 with `gem install bundler`. No other system tool is installed, upgraded or switched.
+- No system tool is installed, upgraded or switched. Bundler 4.1.1 ships with Ruby 4.0.10, so it needs no install. Etienne first approved Bundler 4.0.23 and on 2026-11-26 chose 4.1.1 after review round 2.
 - Approved: bump `.ruby-version` from 4.0.5 to 4.0.10. Ruby 4.0.10 is already installed via `rv`. Etienne first approved 4.0.7; on 2026-11-19 he asked for 4.0.9 or 4.0.10, and on 2026-11-25 he confirmed 4.0.10 and told Claude to update the intent and plan.
 - Gemspec `required_ruby_version` stays `>= 3.4`.
 - No gem is added or removed.
@@ -27,7 +27,7 @@ The lockfile, `.ruby-version` and the Bundler version are current, and the test 
 ## In scope
 
 - `bundle update` for every gem, so `Gemfile.lock` holds the latest allowed versions.
-- `bundle update --bundler`, so `BUNDLED WITH` becomes 4.0.23.
+- `bundle update --bundler`, so `BUNDLED WITH` becomes 4.1.1.
 - `.ruby-version` set to 4.0.10.
 - Config changes in `config/*.yml` that a new cop version forces, such as a renamed cop, within the constraint above.
 - A `CHANGELOG.md` entry if the changelog records dependency or config changes.
@@ -43,7 +43,7 @@ The lockfile, `.ruby-version` and the Bundler version are current, and the test 
 ## Acceptance criteria
 
 - `Gemfile.lock` lists `rubocop-capybara` 3.1.0 and `uri` 1.1.2, and `bundle outdated` reports nothing.
-- `Gemfile.lock` records `BUNDLED WITH 4.0.23`.
+- `Gemfile.lock` records `BUNDLED WITH 4.1.1`.
 - `.ruby-version` reads `4.0.10`.
 - `rake test` passes with the updated gems.
 - RuboCop passes on this repository with the updated gems.
