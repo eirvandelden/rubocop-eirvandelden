@@ -21,7 +21,7 @@ From `intent.md` (2026-10-19). Status: accepted.
 
 ## Files that change
 
-- `.ruby-version` — `4.0.5` becomes `4.0.10`.
+- `.ruby-version` — no change: `origin/main` already reads `4.0.10` (PR #20).
 - `Gemfile.lock` — every gem at its latest allowed version (at least `rubocop-capybara` 3.1.0 and `uri` 1.1.2), `RUBY VERSION` becomes `ruby 4.0.10`, `BUNDLED WITH` becomes `4.1.1`, and the `CHECKSUMS` section updates to match.
 - `config/*.yml` — only if an updated cop gem forces it (a renamed or removed cop that makes `rake test` or `bundle exec rubocop` fail). Not expected: `bundle outdated` on 2026-10-19 lists only `rubocop-capybara` and `uri`.
 - `CHANGELOG.md` — only together with a `config/*.yml` change, under `## Unreleased`.
@@ -31,7 +31,7 @@ Nothing else changes: not the `Gemfile`, not the gemspec, not `test/`, not `.git
 ## Order of work
 
 1. Run the first failing check: `bundle outdated`. It must exit non-zero and list `rubocop-capybara` (3.0.0 → 3.1.0) and `uri` (1.1.1 → 1.1.2). Record that output as the "before" evidence.
-2. Set `.ruby-version` to `4.0.10`. Run `ruby -v` in the worktree and confirm it prints `ruby 4.0.10`. If it still prints 4.0.5, stop and report: never switch Rubies another way (playbook rule 8).
+2. Confirm `.ruby-version` reads `4.0.10` (already so on `origin/main`) and `ruby -v` in the worktree prints `ruby 4.0.10`. If it prints another Ruby, stop and report: never switch Rubies another way (playbook rule 8).
 3. Confirm `bundle -v` prints 4.1.1, the default Bundler of Ruby 4.0.10. Install nothing.
 4. Run `bundle update --bundler=4.1.1 --ruby`. Confirm `Gemfile.lock` ends with `RUBY VERSION` `ruby 4.0.10` and `BUNDLED WITH` `4.1.1`, and `bundle -v` now prints 4.1.1.
 5. Run `bundle update --all`. Confirm `Gemfile.lock` lists `rubocop-capybara (3.1.0)` and `uri (1.1.2)`. Run `bundle check`; if it reports missing gems, run `bi`.
@@ -50,7 +50,7 @@ Nothing else changes: not the `Gemfile`, not the gemspec, not `test/`, not `.git
 - `CHECKSUMS` in `Gemfile.lock`: Bundler 4 writes checksums. A gem source that serves a different checksum than recorded makes `bundle update` refuse. Do not delete the section by hand; report the mismatch.
 - CI uses `ruby-version: current`. If `setup-rv` resolves that to a Ruby other than 4.0.10, `ruby file: ".ruby-version"` in the `Gemfile` fails the CI install. CI changes are out of scope. If that happens, report it as `Decision needed:`.
 - Rejected: writing a Minitest test that asserts lockfile versions. It would test Bundler, not this gem, and break on every future update.
-- Rejected: changing gemspec constraints or `required_ruby_version`. Out of scope, and `test_the_gem_asks_for_a_ruby_its_projects_actually_run` guards `>= 3.4`.
+- Rejected: changing gemspec constraints or `required_ruby_version`. Out of scope, and `test_the_gem_asks_for_a_ruby_its_projects_actually_run` guards `>= 4.0`.
 
 Out of scope, explicitly: adding or removing gems, gemspec changes, `.github/workflows/ci.yml`, enabling or disabling cops the update does not force, releasing a gem version, installing any Ruby.
 
@@ -70,7 +70,7 @@ Per changed file, the unit tests expected:
 Test setup: none beyond the existing fixtures in `test/fixtures/`. The tests shell out to `bundle exec rubocop`, so they run against the updated lockfile without changes.
 
 ---
-Domain skills applied: dependencies, ruby-upgrade (patch-level only: 4.0.5 → 4.0.10, no Ruby-major risks apply).
+Domain skills applied: dependencies, ruby-upgrade (patch-level only: 4.0.10 is already on main, no Ruby-major risks apply).
 
 ## Critique
 

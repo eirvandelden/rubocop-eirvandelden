@@ -20,7 +20,7 @@ The lockfile, `.ruby-version` and the Bundler version are current, and the test 
 - Etienne explicitly asked for `bundle update` of all gems (playbook rule 11).
 - No system tool is installed, upgraded or switched. Bundler 4.1.1 ships with Ruby 4.0.10, so it needs no install. Etienne first approved Bundler 4.0.23 and on 2026-11-26 chose 4.1.1 after review round 2.
 - Approved: bump `.ruby-version` from 4.0.5 to 4.0.10. Ruby 4.0.10 is already installed via `rv`. Etienne first approved 4.0.7; on 2026-11-19 he asked for 4.0.9 or 4.0.10, and on 2026-11-25 he confirmed 4.0.10 and told Claude to update the intent and plan.
-- Gemspec `required_ruby_version` stays `>= 3.4`.
+- Gemspec `required_ruby_version` stays as `origin/main` has it (`>= 4.0`).
 - No gem is added or removed.
 - If an update breaks `test/shared_configuration_test.rb`, fix `config/*.yml` so the tests pass. Never edit the test to pass. Stop and ask Etienne if the fix changes which cops are on or off.
 
@@ -52,3 +52,7 @@ The lockfile, `.ruby-version` and the Bundler version are current, and the test 
 ## Open questions
 
 None.
+
+## Note: rebase on main (2026-11-26)
+
+`origin/main` moved 49 commits during review: PR #12 (`rubocop-capybara` 3.1.0, `uri` 1.1.2), PR #20 (`.ruby-version` 4.0.10), the rbs-inline work and `required_ruby_version >= 4.0`. After the rebase the change is the lockfile (every gem at its latest version, `BUNDLED WITH 4.1.1`) and this folder. `.ruby-version` needs no edit. The acceptance criteria hold unchanged and the agreed behaviour does not change.
