@@ -329,7 +329,7 @@ class SharedConfigurationTest < Minitest::Test
   end
 
   WRONG_YARD_TAG_TYPE = <<~RUBY.freeze
-    # @param name [Array<String]
+    # @param name [Strin g]
     #: (Array[String]) -> Array[String]
     def greet(name)
       name
