@@ -22,7 +22,7 @@ The lockfile, `.ruby-version` and the Bundler version are current, and the test 
 - Approved: bump `.ruby-version` from 4.0.5 to 4.0.10. Ruby 4.0.10 is already installed via `rv`. Etienne first approved 4.0.7; on 2026-11-19 he asked for 4.0.9 or 4.0.10, and on 2026-11-25 he confirmed 4.0.10 and told Claude to update the intent and plan.
 - Gemspec `required_ruby_version` stays as `origin/main` has it (`>= 4.0`).
 - No gem is added or removed.
-- If an update breaks `test/shared_configuration_test.rb`, fix `config/*.yml` so the tests pass. Never edit the test to pass. Stop and ask Etienne if the fix changes which cops are on or off.
+- If an update breaks `test/shared_configuration_test.rb`, fix `config/*.yml` so the tests pass. Never edit the test to pass. Exception: on 2026-12-08 Etienne told Claude to keep `yard` 0.9.46 and `rubocop-yard` 1.5.0 and fix the fallout, so Claude changed the `WRONG_YARD_TAG_TYPE` fixture, not the assertion. Stop and ask Etienne if the fix changes which cops are on or off.
 
 ## In scope
 

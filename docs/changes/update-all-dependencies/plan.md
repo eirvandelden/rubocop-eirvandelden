@@ -25,8 +25,9 @@ From `intent.md` (2026-10-19). Status: accepted.
 - `Gemfile.lock` — every gem at its latest allowed version (at least `rubocop-capybara` 3.1.0 and `uri` 1.1.2), `RUBY VERSION` becomes `ruby 4.0.10`, `BUNDLED WITH` becomes `4.1.1`, and the `CHECKSUMS` section updates to match.
 - `config/*.yml` — only if an updated cop gem forces it (a renamed or removed cop that makes `rake test` or `bundle exec rubocop` fail). Not expected: `bundle outdated` on 2026-10-19 lists only `rubocop-capybara` and `uri`.
 - `CHANGELOG.md` — only together with a `config/*.yml` change, under `## Unreleased`.
+- `test/shared_configuration_test.rb` — only the `WRONG_YARD_TAG_TYPE` fixture, changed on Etienne's instruction of 2026-12-08 (see step 7). The assertions stay.
 
-Nothing else changes: not the `Gemfile`, not the gemspec, not `test/`, not `.github/`.
+Nothing else changes: not the `Gemfile`, not the gemspec, not `.github/`, and no other file under `test/`.
 
 ## Order of work
 
@@ -66,6 +67,7 @@ Out of scope, explicitly: adding or removing gems, gemspec changes, `.github/wor
 Per changed file, the unit tests expected:
 - `.ruby-version`, `Gemfile.lock`: none new. The existing `SharedConfigurationTest` covers the behaviour the updated gems could break, notably `test_the_shared_rules_load_without_error`, `test_the_shared_rules_offer_cops_from_every_bundled_plugin`, `test_projects_using_capybara_can_add_its_cops` and `test_a_rails_project_using_capybara_keeps_both_sets_of_advice`.
 - `config/*.yml` (only if forced): no new test unless the change alters behaviour a test does not already cover; a renamed cop is covered by `test_the_shared_rules_load_without_error` and the fixture-based layer tests.
+- `test/shared_configuration_test.rb`: the `WRONG_YARD_TAG_TYPE` fixture only. `test_a_project_that_switches_yard_on_gets_the_yard_cops_back` keeps its assertion and covers it.
 
 Test setup: none beyond the existing fixtures in `test/fixtures/`. The tests shell out to `bundle exec rubocop`, so they run against the updated lockfile without changes.
 
